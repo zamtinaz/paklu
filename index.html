@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>E-PAKLU | Pengadilan Agama Kabupaten Lombok Utara</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        emeraldCourt: {
+                            950: '#051F12',
+                            900: '#082E1B',
+                            800: '#0B3D24',
+                            700: '#145A32',
+                            600: '#1B7340',
+                            500: '#248F52',
+                            100: '#E6F4EC',
+                            50: '#F4F7F5',
+                        },
+                        goldCourt: {
+                            600: '#B58E22',
+                            500: '#D4AF37',
+                            400: '#E5C158',
+                            300: '#F3D06B',
+                            100: '#FCF6E3',
+                        }
+                    },
+                    boxShadow: {
+                        'card-premium': '0 10px 25px -5px rgba(11, 61, 36, 0.08), 0 4px 10px -2px rgba(11, 61, 36, 0.04)',
+                        'card-hover': '0 18px 30px -8px rgba(11, 61, 36, 0.16), 0 0 0 1.5px rgba(212, 175, 55, 0.45)',
+                        'gold-glow': '0 8px 20px -4px rgba(212, 175, 55, 0.45)',
+                        'app-shell': '0 25px 60px -15px rgba(5, 31, 18, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Base Mobile App Behavior */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #dce8e1 0%, #e9efec 45%, #d5e2db 100%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Mobile Shell Framing */
+        #app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: #F4F7F5;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 520px) {
+            body {
+                padding: 16px 0;
+            }
+            #app-shell {
+                min-height: calc(100vh - 32px);
+                border-radius: 32px;
+                border: 1px solid rgba(255, 255, 255, 0.85);
+            }
+        }
+
+        /* Custom Scrollbar inside shell */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(11, 61, 36, 0.2);
+            border-radius: 99px;
+        }
+
+        /* Gold Shimmer Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 50%, #F7DF8B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Slider Container */
+        .hero-slider-wrapper {
+            background: linear-gradient(145deg, #062415 0%, #0B3D24 52%, #145A32 100%);
+            position: relative;
+        }
+
+        .hero-slides-track {
+            display: flex;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .hero-slide-item {
+            min-width: 100%;
+            width: 100%;
+            position: relative;
+            user-select: none;
+        }
+
+        /* Icon Circle Gradient */
+        .icon-orb {
+            background: linear-gradient(145deg, #145A32 0%, #0B3D24 70%, #072918 100%);
+            box-shadow: inset 0 1px 2px rgba(243, 208, 107, 0.45), 0 6px 14px rgba(11, 61, 36, 0.22);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+
+        .service-card:hover .icon-orb,
+        .service-card:active .icon-orb {
+            transform: scale(1.07) translateY(-2px);
+            box-shadow: inset 0 1px 3px rgba(243, 208, 107, 0.7), 0 10px 18px rgba(20, 90, 50, 0.32);
+        }
+
+        .service-card {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .service-card:active {
+            transform: scale(0.96);
+        }
+
+        /* Equalizer Animation for Audio Button */
+        @keyframes eqBar1 {
+            0%, 100% { height: 6px; }
+            50% { height: 18px; }
+        }
+        @keyframes eqBar2 {
+            0%, 100% { height: 16px; }
+            50% { height: 5px; }
+        }
+        @keyframes eqBar3 {
+            0%, 100% { height: 9px; }
+            50% { height: 20px; }
+        }
+        @keyframes eqBar4 {
+            0%, 100% { height: 14px; }
+            50% { height: 7px; }
+        }
+
+        .eq-playing .bar-1 { animation: eqBar1 0.55s ease-in-out infinite; }
+        .eq-playing .bar-2 { animation: eqBar2 0.45s ease-in-out infinite; }
+        .eq-playing .bar-3 { animation: eqBar3 0.65s ease-in-out infinite; }
+        .eq-playing .bar-4 { animation: eqBar4 0.5s ease-in-out infinite; }
+
+        /* Smooth View Transition */
+        .view-fade-in {
+            animation: viewFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Pulse Ring for Live Chat */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.75; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 9999px;
+            border: 2px solid #F3D06B;
+            animation: pulseRing 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MOBILE APP CONTAINER -->
+    <div id="app-shell" class="shadow-app-shell">
+
+        <!-- =========================================================
+             1. STICKY GLASSMORPHISM TOP APP BAR
+        ========================================================= -->
+        <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-emeraldCourt-800/10 px-4 py-3 transition-all">
+            <div class="flex items-center justify-between">
+                <!-- Left: Hamburger Menu Button -->
+                <button id="btn-open-drawer" aria-label="Buka Menu" class="w-10 h-10 rounded-xl bg-emeraldCourt-50 hover:bg-emeraldCourt-100 active:scale-95 text-emeraldCourt-800 flex items-center justify-center transition-all border border-emeraldCourt-800/10">
+                    <i data-lucide="menu" class="w-5 h-5 stroke-[2.4]"></i>
+                </button>
+
+                <!-- Center: App Title & Subtitle -->
+                <div onclick="switchView('home')" class="cursor-pointer text-center select-none group">
+                    <div class="flex items-center justify-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-goldCourt-500 inline-block"></span>
+                        <h1 class="font-extrabold text-lg tracking-wider text-emeraldCourt-800 group-hover:text-emeraldCourt-700 transition-colors leading-none">
+                            E-PAKLU
+                        </h1>
+                        <span class="w-2 h-2 rounded-full bg-goldCourt-500 inline-block"></span>
+                    </div>
+                    <p class="text-[10px] font-semibold tracking-wide text-emeraldCourt-700/80 uppercase mt-0.5">
+                        PA Kabupaten Lombok Utara
+                    </p>
+                </div>
+
+                <!-- Right: Search Trigger Button -->
+                <button id="btn-toggle-search" aria-label="Cari Layanan" class="w-10 h-10 rounded-xl bg-emeraldCourt-50 hover:bg-emeraldCourt-100 active:scale-95 text-emeraldCourt-800 flex items-center justify-center transition-all border border-emeraldCourt-800/10">
+                    <i data-lucide="search" class="w-5 h-5 stroke-[2.4]"></i>
+                </button>
+            </div>
+
+            <!-- Interactive Real-time Search Bar (Expandable) -->
+            <div id="search-bar-container" class="hidden mt-3 pt-2 border-t border-emeraldCourt-800/10 view-fade-in">
+                <div class="relative flex items-center">
+                    <i data-lucide="search" class="w-4 h-4 text-emeraldCourt-700 absolute left-3.5 pointer-events-none"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Cari layanan (mis. Jadwal Sidang, Akta Cerai, E-Court)..." 
+                        class="w-full pl-10 pr-9 py-2.5 text-xs font-medium bg-emeraldCourt-50/90 border border-emeraldCourt-700/20 rounded-xl text-emeraldCourt-950 placeholder-emeraldCourt-700/50 focus:outline-none focus:ring-2 focus:ring-goldCourt-500/60 focus:border-goldCourt-500 transition-all"
+                    >
+                    <button id="btn-clear-search" class="hidden absolute right-2.5 w-6 h-6 rounded-lg bg-emeraldCourt-800/10 text-emeraldCourt-800 hover:bg-emeraldCourt-800/20 flex items-center justify-center">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             2. NAVIGATION DRAWER SIDEBAR (SLIDE-OUT)
+        ========================================================= -->
+        <!-- Backdrop -->
+        <div id="drawer-backdrop" class="fixed inset-0 bg-emeraldCourt-950/60 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+        <!-- Drawer Panel -->
+        <aside id="nav-drawer" class="fixed top-0 bottom-0 left-0 w-[285px] max-w-[82vw] bg-gradient-to-b from-emeraldCourt-800 via-emeraldCourt-900 to-emeraldCourt-950 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-out shadow-2xl flex flex-col justify-between border-r border-goldCourt-500/25">
+            <div>
+                <!-- Drawer Top Brand Header -->
+                <div class="relative p-6 pt-8 pb-6 bg-gradient-to-br from-emeraldCourt-700/70 to-emeraldCourt-950/90 border-b border-goldCourt-500/25 overflow-hidden">
+                    <!-- Decorative Gold Ring -->
+                    <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full border border-goldCourt-400/20 pointer-events-none"></div>
+                    <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full border border-goldCourt-400/15 pointer-events-none"></div>
+
+                    <!-- Close Button -->
+                    <button id="btn-close-drawer" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Custom SVG Emblem Peradilan Agama -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-b from-emeraldCourt-700 to-emeraldCourt-950 p-1.5 border border-goldCourt-400/60 shadow-gold-glow mb-3 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="goldGradDrawer" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#F7DF8B"/>
+                                        <stop offset="50%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#9E7B1C"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Outer Shield / Star -->
+                                <polygon points="50,4 61,15 76,12 81,26 94,34 89,49 95,63 82,72 80,87 65,87 53,97 41,87 26,88 22,73 9,65 14,50 8,36 21,27 25,12 40,15" fill="none" stroke="url(#goldGradDrawer)" stroke-width="2.5"/>
+                                <circle cx="50" cy="50" r="34" fill="#0B3D24" stroke="url(#goldGradDrawer)" stroke-width="2"/>
+                                <!-- Scales of Justice & Book -->
+                                <line x1="50" y1="24" x2="50" y2="70" stroke="url(#goldGradDrawer)" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="30" y1="36" x2="70" y2="36" stroke="url(#goldGradDrawer)" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M30 36 L24 50 Q30 55 36 50 Z" fill="url(#goldGradDrawer)"/>
+                                <path d="M70 36 L64 50 Q70 55 76 50 Z" fill="url(#goldGradDrawer)"/>
+                                <path d="M34 68 Q50 62 66 68 L66 74 Q50 68 34 74 Z" fill="url(#goldGradDrawer)"/>
+                            </svg>
+                        </div>
+
+                        <span class="text-xs font-medium text-emerald-100/80 tracking-wide">Aplikasi</span>
+                        <div class="mt-1 px-5 py-1 rounded-full bg-white text-emeraldCourt-900 font-extrabold text-xs tracking-wider shadow-md border border-goldCourt-400">
+                            E-PAKLU
+                        </div>
+                        <p class="mt-2.5 text-[11px] font-medium text-goldCourt-300/95 leading-snug">
+                            Pengadilan Agama<br>Kabupaten Lombok Utara
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Drawer Navigation Items -->
+                <nav class="p-4 space-y-1.5">
+                    <button onclick="navigateFromDrawer('home')" id="nav-item-home" class="drawer-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold bg-white/15 text-white border border-goldCourt-400/40 shadow-sm transition-all">
+                        <div class="w-8 h-8 rounded-lg bg-goldCourt-500/20 text-goldCourt-300 flex items-center justify-center">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                        </div>
+                        <span>Beranda</span>
+                    </button>
+
+                    <button onclick="navigateFromDrawer('profile')" id="nav-item-profile" class="drawer-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition-all">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 text-goldCourt-300 flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-4 h-4"></i>
+                        </div>
+                        <span>Profile Pengadilan</span>
+                    </button>
+
+                    <button onclick="openContactModal()" class="drawer-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition-all">
+                        <div class="w-8 h-8 rounded-lg bg-white/10 text-goldCourt-300 flex items-center justify-center">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </div>
+                        <span>Kontak Kami</span>
+                    </button>
+
+                    <div class="my-3 border-t border-white/10"></div>
+
+                    <button onclick="openExitModal()" class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-rose-200 hover:bg-rose-500/20 hover:text-white transition-all">
+                        <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                        </div>
+                        <span>Keluar</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Drawer Bottom Info -->
+            <div class="p-4 border-t border-white/10 bg-emeraldCourt-950/60">
+                <div class="flex items-center gap-2.5 text-[11px] text-emerald-200/75">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-goldCourt-400 shrink-0"></i>
+                    <span>Pelayanan Terpadu Satu Pintu (PTSP) Digital PA KLU</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN SCROLLABLE CONTENT AREA
+        ========================================================= -->
+        <main class="flex-1 flex flex-col">
+
+            <!-- =====================================================
+                 3. HERO IMAGE SLIDER / CAROUSEL
+                 Letakkan file gambar slider di folder utama:
+                 - banner-1.jpg
+                 - banner-2.jpg
+                 - banner-3.jpg
+            ====================================================== -->
+            <section id="hero-carousel" class="hero-slider-wrapper text-white overflow-hidden relative border-b-2 border-goldCourt-500/60 shadow-md group">
+                <!-- Slides Track -->
+                <div id="hero-slides-track" class="hero-slides-track">
+                    
+                    <!-- SLIDE 1 -->
+                    <div class="hero-slide-item">
+                        <img 
+                            src="banner-1.png" 
+                            alt="Aplikasi E-PAKLU Pengadilan Agama Kabupaten Lombok Utara" 
+                            class="w-full h-[200px] sm:h-[225px] object-cover block"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 380'><defs><linearGradient id='bg1' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23051F12'/><stop offset='50%' stop-color='%230B3D24'/><stop offset='100%' stop-color='%23145A32'/></linearGradient><linearGradient id='gold1' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='%23D4AF37'/><stop offset='50%' stop-color='%23F7DF8B'/><stop offset='100%' stop-color='%23B58E22'/></linearGradient></defs><rect width='800' height='380' fill='url(%23bg1)'/><polyline points='0,310 150,190 270,220 400,65 520,175 630,135 800,295' fill='none' stroke='%23F3D06B' stroke-opacity='0.35' stroke-width='2.5'/><polyline points='270,220 400,65 445,235 520,175' fill='none' stroke='%23F3D06B' stroke-opacity='0.25' stroke-width='1.5'/><circle cx='120' cy='115' r='44' fill='%23082E1B' stroke='url(%23gold1)' stroke-width='4'/><path d='M120 88 L120 138 M98 102 L142 102 M98 102 L90 118 Q98 125 106 118 Z M142 102 L134 118 Q142 125 150 118 Z' stroke='%23F3D06B' stroke-width='3.5' fill='none'/><rect x='215' y='88' width='530' height='185' rx='24' fill='%23051F12' fill-opacity='0.72' stroke='%23D4AF37' stroke-opacity='0.6' stroke-width='2'/><text x='250' y='132' fill='%23F3D06B' font-family='sans-serif' font-size='16' font-weight='700' letter-spacing='3'>PORTAL LAYANAN DIGITAL</text><text x='250' y='182' fill='url(%23gold1)' font-family='serif' font-size='44' font-weight='800'>Aplikasi E-PAKLU</text><text x='250' y='222' fill='%23E6F4EC' font-family='sans-serif' font-size='22' font-weight='600'>Pengadilan Agama Kabupaten Lombok Utara</text><text x='250' y='252' fill='%23D4AF37' font-family='sans-serif' font-size='14' font-weight='500'>Ganti dengan file banner-1.jpg di folder utama</text></svg>`);"
+                        >
+                    </div>
+
+                    <!-- SLIDE 2 -->
+                    <div class="hero-slide-item">
+                        <img 
+                            src="banner-1.png" 
+                            alt="Layanan Terpadu Satu Pintu PA Kabupaten Lombok Utara" 
+                            class="w-full h-[200px] sm:h-[225px] object-cover block"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 380'><defs><linearGradient id='bg2' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23082E1B'/><stop offset='50%' stop-color='%23145A32'/><stop offset='100%' stop-color='%23062415'/></linearGradient><linearGradient id='gold2' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='%23F3D06B'/><stop offset='100%' stop-color='%23D4AF37'/></linearGradient></defs><rect width='800' height='380' fill='url(%23bg2)'/><circle cx='680' cy='90' r='160' fill='%23D4AF37' fill-opacity='0.08'/><circle cx='120' cy='310' r='140' fill='%23F3D06B' fill-opacity='0.06'/><rect x='60' y='72' width='680' height='215' rx='26' fill='%23051F12' fill-opacity='0.68' stroke='%23F3D06B' stroke-opacity='0.55' stroke-width='2'/><text x='100' y='125' fill='%23F3D06B' font-family='sans-serif' font-size='16' font-weight='700' letter-spacing='3'>PELAYANAN TERPADU SATU PINTU (PTSP)</text><text x='100' y='178' fill='url(%23gold2)' font-family='serif' font-size='38' font-weight='800'>Cepat, Transparan &amp; Akuntabel</text><text x='100' y='218' fill='%23FFFFFF' font-family='sans-serif' font-size='20' font-weight='500'>Akses Informasi Perkara, Jadwal Sidang &amp; E-Court dalam Satu Genggaman</text><text x='100' y='256' fill='%23D4AF37' font-family='sans-serif' font-size='14'>Ganti dengan file banner-2.jpg di folder utama</text></svg>`);"
+                        >
+                    </div>
+
+                    <!-- SLIDE 3 -->
+                    <div class="hero-slide-item">
+                        <img 
+                            src="banner-1.png" 
+                            alt="Zona Integritas PA Kabupaten Lombok Utara" 
+                            class="w-full h-[200px] sm:h-[225px] object-cover block"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 380'><defs><linearGradient id='bg3' x1='100%' y1='0%' x2='0%' y2='100%'><stop offset='0%' stop-color='%23051F12'/><stop offset='55%' stop-color='%230B3D24'/><stop offset='100%' stop-color='%231B7340'/></linearGradient><linearGradient id='gold3' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='%23F7DF8B'/><stop offset='100%' stop-color='%23D4AF37'/></linearGradient></defs><rect width='800' height='380' fill='url(%23bg3)'/><path d='M0,280 Q200,200 400,280 T800,260 L800,380 L0,380 Z' fill='%23051F12' fill-opacity='0.5'/><rect x='60' y='72' width='680' height='215' rx='26' fill='%23051F12' fill-opacity='0.72' stroke='%23D4AF37' stroke-opacity='0.65' stroke-width='2'/><text x='100' y='125' fill='%23F3D06B' font-family='sans-serif' font-size='16' font-weight='700' letter-spacing='3'>ZONA INTEGRITAS • WBK / WBBM</text><text x='100' y='178' fill='url(%23gold3)' font-family='serif' font-size='38' font-weight='800'>Tolak Gratifikasi &amp; Pungli</text><text x='100' y='218' fill='%23FFFFFF' font-family='sans-serif' font-size='20' font-weight='500'>Mewujudkan Peradilan Agama Kabupaten Lombok Utara yang Agung</text><text x='100' y='256' fill='%23D4AF37' font-family='sans-serif' font-size='14'>Ganti dengan file banner-3.jpg di folder utama</text></svg>`);"
+                        >
+                    </div>
+
+                </div>
+
+                <!-- Left & Right Carousel Controls -->
+                <button onclick="prevHeroSlide()" aria-label="Slide Sebelumnya" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-emeraldCourt-950/60 hover:bg-emeraldCourt-900/90 text-goldCourt-300 border border-goldCourt-400/40 flex items-center justify-center backdrop-blur-xs opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all active:scale-90">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button onclick="nextHeroSlide()" aria-label="Slide Berikutnya" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-emeraldCourt-950/60 hover:bg-emeraldCourt-900/90 text-goldCourt-300 border border-goldCourt-400/40 flex items-center justify-center backdrop-blur-xs opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all active:scale-90">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Pagination Dots -->
+                <div id="hero-dots" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-emeraldCourt-950/55 backdrop-blur-xs px-2.5 py-1 rounded-full border border-goldCourt-400/30">
+                    <button onclick="goToHeroSlide(0)" aria-label="Slide 1" class="hero-dot w-5 h-1.5 rounded-full bg-goldCourt-400 transition-all"></button>
+                    <button onclick="goToHeroSlide(1)" aria-label="Slide 2" class="hero-dot w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+                    <button onclick="goToHeroSlide(2)" aria-label="Slide 3" class="hero-dot w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+                </div>
+
+                <!-- Bottom Gold-Accent Ribbon -->
+                <div class="relative z-10 bg-emeraldCourt-950/90 border-t border-goldCourt-500/40 py-1.5 px-3 text-center">
+                    <p class="text-[10px] sm:text-[11px] font-extrabold tracking-[0.14em] text-goldCourt-300 uppercase">
+                        PENGADILAN AGAMA KABUPATEN LOMBOK UTARA
+                    </p>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 SEARCH EMPTY STATE (Shown when filter yields 0 items)
+            ====================================================== -->
+            <div id="search-empty-state" class="hidden px-5 py-10 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-emeraldCourt-100 text-emeraldCourt-700 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="search-x" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-sm font-bold text-emeraldCourt-900">Layanan Tidak Ditemukan</h3>
+                <p class="text-xs text-emeraldCourt-700/75 mt-1">Coba kata kunci lain seperti "Sidang", "Akta", atau "Sejarah".</p>
+                <button onclick="resetSearch()" class="mt-4 px-4 py-2 rounded-full bg-emeraldCourt-800 text-white text-xs font-semibold hover:bg-emeraldCourt-700 transition-colors">
+                    Tampilkan Semua Layanan
+                </button>
+            </div>
+
+            <!-- =====================================================
+                 4. VIEW A: BERANDA (12 MAIN SERVICES - 3 COLUMNS)
+            ====================================================== -->
+            <section id="view-home" class="px-4 pt-5 pb-2 view-fade-in">
+                <div class="flex items-center justify-between mb-3.5 px-0.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-4 rounded-full bg-gradient-to-b from-goldCourt-500 to-emeraldCourt-800"></span>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-emeraldCourt-900">
+                            Layanan Utama Publik
+                        </h3>
+                    </div>
+                    <span class="text-[10px] font-semibold text-emeraldCourt-700 bg-emeraldCourt-100 px-2.5 py-0.5 rounded-full">
+                        12 Layanan
+                    </span>
+                </div>
+
+                <!-- 3-Column Grid -->
+                <div id="home-services-grid" class="grid grid-cols-3 gap-3">
+                    <!-- Rendered dynamically by JS for clean search filtering & modal triggers -->
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 5. VIEW B: SUB-HALAMAN PROFILE PENGADILAN (9 ITEMS)
+            ====================================================== -->
+            <section id="view-profile" class="hidden px-4 pt-5 pb-2 view-fade-in">
+                <!-- Sub-page Header -->
+                <div class="flex items-center justify-between mb-3.5 px-0.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-4 rounded-full bg-gradient-to-b from-goldCourt-500 to-emeraldCourt-800"></span>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-emeraldCourt-900">
+                            Profile Pengadilan
+                        </h3>
+                    </div>
+                    <span class="text-[10px] font-semibold text-goldCourt-600 bg-goldCourt-100 border border-goldCourt-400/40 px-2.5 py-0.5 rounded-full">
+                        PA Lombok Utara
+                    </span>
+                </div>
+
+                <!-- 3-Column Profile Grid -->
+                <div id="profile-services-grid" class="grid grid-cols-3 gap-3">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+
+                <!-- Capsule KEMBALI Button (Matches Reference Screenshot 2) -->
+                <div class="mt-6 flex justify-center">
+                    <button onclick="switchView('home')" class="group inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-r from-emeraldCourt-800 to-emeraldCourt-700 hover:from-emeraldCourt-700 hover:to-emeraldCourt-600 text-white font-bold text-xs tracking-wider uppercase shadow-md hover:shadow-lg border border-goldCourt-400/50 active:scale-95 transition-all">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-goldCourt-300 group-hover:-translate-x-0.5 transition-transform"></i>
+                        <span>KEMBALI</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 6. CTA BANNER GAMBAR ("promo-informasi.jpg") & JINGGLE AUDIO PLAYER ("pa-klu.mp3")
+            ====================================================== -->
+            <section class="px-4 pt-5 pb-6 space-y-4">
+                
+                <!-- Interactive Image Banner: Live Chat PTSP (Letakkan promo-informasi.jpg di folder utama) -->
+                <div onclick="openChatModal()" role="button" tabindex="0" aria-label="Butuh Informasi? Silahkan chat dengan petugas kami" class="cursor-pointer group relative rounded-2xl overflow-hidden shadow-card-premium hover:shadow-card-hover border border-goldCourt-400/50 bg-emeraldCourt-800 transition-all active:scale-[0.99]">
+                    <img 
+                        src="promo-informasi.jpg" 
+                        alt="Butuh Informasi? Silahkan chat dengan petugas kami" 
+                        class="w-full h-auto max-h-[165px] object-cover block group-hover:scale-[1.02] transition-transform duration-300"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 250'><defs><linearGradient id='promoBg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23145A32'/><stop offset='55%' stop-color='%23248F52'/><stop offset='100%' stop-color='%230B3D24'/></linearGradient><linearGradient id='badgeYellow' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='%23B8D843'/><stop offset='100%' stop-color='%239EC429'/></linearGradient></defs><rect width='760' height='250' rx='22' fill='url(%23promoBg)'/><circle cx='630' cy='135' r='135' fill='%23FFFFFF' fill-opacity='0.08'/><rect x='36' y='34' width='435' height='62' rx='18' fill='%230F6B1E' stroke='%238CE063' stroke-width='2'/><text x='58' y='74' fill='%23FFFFFF' font-family='sans-serif' font-size='34' font-weight='800'>Butuh Informasi ?</text><polygon points='46,115 470,115 456,192 36,192' fill='url(%23badgeYellow)'/><text x='62' y='150' fill='%230B2914' font-family='sans-serif' font-size='25' font-weight='800'>Silahkan chat dengan</text><text x='62' y='180' fill='%230B2914' font-family='sans-serif' font-size='25' font-weight='800'>petugas kami</text><text x='46' y='224' fill='%23F3D06B' font-family='sans-serif' font-size='14' font-weight='600'>Ketuk banner untuk Live Chat PTSP (Ganti: promo-informasi.jpg)</text><g transform='translate(515, 18)'><path d='M60,65 C60,22 150,22 150,65 C155,112 162,145 168,175 L42,175 C48,145 55,112 60,65 Z' fill='%230F172A'/><path d='M25,232 C25,162 52,135 105,135 C158,135 185,162 185,232 Z' fill='%231E293B' stroke='%23D4AF37' stroke-width='2'/><ellipse cx='105' cy='78' rx='31' ry='37' fill='%23F8CEB0'/><circle cx='94' cy='75' r='3' fill='%230F172A'/><circle cx='116' cy='75' r='3' fill='%230F172A'/><path d='M94,92 Q105,102 116,92' fill='none' stroke='%239A3412' stroke-width='3' stroke-linecap='round'/><rect x='58' y='162' width='26' height='8' rx='2' fill='%23F3D06B'/><circle cx='142' cy='166' r='8' fill='%23145A32' stroke='%23F3D06B' stroke-width='2'/><path d='M84,188 Q105,148 105,148 Q105,148 126,188 L115,208 L95,208 Z' fill='%23F8CEB0' stroke='%23C28865' stroke-width='2'/></g></svg>`);"
+                    >
+                </div>
+
+                <!-- File Audio MP3 Langsung dari Folder Utama (pa-klu.mp3) -->
+                <audio id="jinggleAudio" src="pa-klu.mp3" preload="auto"></audio>
+
+                <!-- Interactive Audio Player Button: JINGGLE PA KLU -->
+                <div class="flex flex-col items-center justify-center pt-1">
+                    <button id="btn-jingle-player" onclick="toggleJingleAudio()" class="relative inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-gradient-to-r from-emeraldCourt-800 via-emeraldCourt-700 to-emeraldCourt-800 hover:from-emeraldCourt-700 hover:to-emeraldCourt-600 text-white font-bold text-xs tracking-wider uppercase shadow-card-premium border border-goldCourt-400/60 active:scale-95 transition-all">
+                        <span id="jingle-icon-wrap" class="w-6 h-6 rounded-full bg-goldCourt-500 text-emeraldCourt-950 flex items-center justify-center shadow-sm">
+                            <i id="jingle-play-icon" data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
+                        </span>
+                        <span id="jingle-label">JINGGLE PA KLU</span>
+                        
+                        <!-- Mini Audio Visualizer Bars -->
+                        <div id="jingle-visualizer" class="flex items-end gap-[2.5px] h-4 ml-1 opacity-60">
+                            <span class="bar-1 w-[3px] h-1.5 bg-goldCourt-300 rounded-full transition-all"></span>
+                            <span class="bar-2 w-[3px] h-3 bg-goldCourt-300 rounded-full transition-all"></span>
+                            <span class="bar-3 w-[3px] h-2 bg-goldCourt-300 rounded-full transition-all"></span>
+                            <span class="bar-4 w-[3px] h-2.5 bg-goldCourt-300 rounded-full transition-all"></span>
+                        </div>
+                    </button>
+                    <p id="jingle-status-text" class="text-[10px] font-medium text-emeraldCourt-700/75 mt-1.5">
+                        Ketuk untuk memutar pa-klu.mp3
+                    </p>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- =========================================================
+             7. FOOTER
+        ========================================================= -->
+        <footer class="bg-gradient-to-r from-emeraldCourt-900 via-emeraldCourt-800 to-emeraldCourt-900 text-white py-3.5 px-4 text-center border-t border-goldCourt-500/40 mt-auto">
+            <p class="text-[11px] font-medium text-emerald-100/90 tracking-wide">
+                Hak Cipta <strong class="font-bold text-goldCourt-300">Pengadilan Agama Kabupaten Lombok Utara</strong> 2026
+            </p>
+        </footer>
+
+        <!-- =========================================================
+             INTERACTIVE MODALS & BOTTOM SHEETS
+        ========================================================= -->
+
+        <!-- A. Service / Profile Detail Bottom Sheet Modal -->
+        <div id="detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-emeraldCourt-950/65 backdrop-blur-xs p-0 sm:p-4">
+            <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-goldCourt-400/40 view-fade-in">
+                <!-- Modal Header -->
+                <div class="bg-gradient-to-r from-emeraldCourt-800 to-emeraldCourt-700 p-5 text-white relative">
+                    <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                    <div class="flex items-center gap-3.5">
+                        <div id="modal-icon-container" class="w-12 h-12 rounded-2xl bg-white/15 border border-goldCourt-400/50 flex items-center justify-center text-goldCourt-300 shrink-0">
+                            <!-- Icon injected via JS -->
+                        </div>
+                        <div>
+                            <span id="modal-category-badge" class="text-[10px] font-bold uppercase tracking-wider text-goldCourt-300 bg-emeraldCourt-950/50 px-2.5 py-0.5 rounded-full">
+                                Layanan Digital
+                            </span>
+                            <h3 id="modal-title" class="text-base font-extrabold text-white mt-1 leading-snug">
+                                Judul Layanan
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="p-5 space-y-4 max-h-[65vh] overflow-y-auto">
+                    <p id="modal-description" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Deskripsi lengkap layanan akan muncul di sini.
+                    </p>
+
+                    <div id="modal-highlights" class="bg-emeraldCourt-50 border border-emeraldCourt-700/15 rounded-2xl p-3.5 space-y-2">
+                        <!-- Key points injected via JS -->
+                    </div>
+
+                    <div class="pt-2 flex gap-2.5">
+                        <button onclick="closeDetailModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition-colors">
+                            Tutup
+                        </button>
+                        <button id="modal-action-btn" onclick="triggerServiceAction()" class="flex-[2] py-2.5 px-4 rounded-xl bg-gradient-to-r from-emeraldCourt-800 to-emeraldCourt-700 text-white font-bold text-xs shadow-md hover:shadow-lg border border-goldCourt-400/40 flex items-center justify-center gap-2 transition-all">
+                            <span id="modal-action-text">Akses Layanan</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-goldCourt-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- B. Live Chat PTSP Simulator Modal -->
+        <div id="chat-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-emeraldCourt-950/65 backdrop-blur-xs p-0 sm:p-4">
+            <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-goldCourt-400/40 flex flex-col h-[78vh] max-h-[580px] view-fade-in">
+                <!-- Chat Header -->
+                <div class="bg-gradient-to-r from-emeraldCourt-800 to-emeraldCourt-700 p-4 text-white flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="relative w-10 h-10 rounded-full bg-goldCourt-400 text-emeraldCourt-950 font-extrabold flex items-center justify-center text-sm border-2 border-white">
+                            PTSP
+                            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-emeraldCourt-800"></span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-extrabold leading-none">Petugas PTSP Online</h4>
+                            <p class="text-[11px] text-goldCourt-300 mt-1">PA Kabupaten Lombok Utara • Online</p>
+                        </div>
+                    </div>
+                    <button onclick="closeChatModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-emeraldCourt-50/70">
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-7 h-7 rounded-full bg-emeraldCourt-800 text-goldCourt-300 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            PA
+                        </div>
+                        <div class="bg-white border border-emeraldCourt-800/10 rounded-2xl rounded-tl-none p-3 text-xs text-slate-700 shadow-xs max-w-[82%]">
+                            <p class="font-bold text-emeraldCourt-800 mb-1">Assalamu'alaikum Wr. Wb. 🙏</p>
+                            <p>Selamat datang di Layanan Informasi Digital <strong>PA Kabupaten Lombok Utara</strong>. Ada yang bisa kami bantu terkait jadwal sidang, syarat berperkara, atau validasi akta cerai?</p>
+                            <span class="block text-[9px] text-slate-400 mt-1.5">Baru saja</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Replies -->
+                <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+                    <button onclick="sendQuickChat('Syarat Pengajuan Cerai')" class="shrink-0 text-[11px] font-semibold bg-emeraldCourt-50 hover:bg-emeraldCourt-100 text-emeraldCourt-800 border border-emeraldCourt-700/20 px-3 py-1.5 rounded-full transition-colors">
+                        Syarat Cerai
+                    </button>
+                    <button onclick="sendQuickChat('Cek Jadwal Sidang Hari Ini')" class="shrink-0 text-[11px] font-semibold bg-emeraldCourt-50 hover:bg-emeraldCourt-100 text-emeraldCourt-800 border border-emeraldCourt-700/20 px-3 py-1.5 rounded-full transition-colors">
+                        Jadwal Sidang
+                    </button>
+                    <button onclick="sendQuickChat('Jam Layanan Kantor')" class="shrink-0 text-[11px] font-semibold bg-emeraldCourt-50 hover:bg-emeraldCourt-100 text-emeraldCourt-800 border border-emeraldCourt-700/20 px-3 py-1.5 rounded-full transition-colors">
+                        Jam Layanan
+                    </button>
+                </div>
+
+                <!-- Chat Input -->
+                <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                    <input id="chat-input" type="text" placeholder="Ketik pesan pertanyaan Anda..." class="flex-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-emeraldCourt-700">
+                    <button type="submit" class="w-10 h-10 rounded-xl bg-emeraldCourt-800 hover:bg-emeraldCourt-700 text-goldCourt-300 flex items-center justify-center shadow-sm active:scale-95 transition-all">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- C. Kontak Kami Modal -->
+        <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emeraldCourt-950/65 backdrop-blur-xs p-4">
+            <div class="bg-white w-full max-w-[420px] rounded-3xl overflow-hidden shadow-2xl border border-goldCourt-400/50 view-fade-in">
+                <div class="bg-gradient-to-r from-emeraldCourt-800 to-emeraldCourt-700 p-5 text-white flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-extrabold">Kontak Kami</h3>
+                        <p class="text-[11px] text-goldCourt-300">PA Kabupaten Lombok Utara</p>
+                    </div>
+                    <button onclick="closeContactModal()" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-3.5 text-xs">
+                    <div class="flex items-start gap-3 p-3 rounded-2xl bg-emeraldCourt-50 border border-emeraldCourt-700/15">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-emeraldCourt-800 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-bold text-emeraldCourt-900">Alamat Kantor</p>
+                            <p class="text-slate-600 mt-0.5 leading-relaxed">Jl. Raya Tanjung, Desa Sokong, Kec. Tanjung, Kabupaten Lombok Utara, Nusa Tenggara Barat 83352</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-emeraldCourt-50 border border-emeraldCourt-700/15">
+                        <i data-lucide="phone-call" class="w-5 h-5 text-emeraldCourt-800 shrink-0"></i>
+                        <div>
+                            <p class="font-bold text-emeraldCourt-900">Telepon & WhatsApp PTSP</p>
+                            <p class="text-slate-600 mt-0.5">(0370) 619xxxx / +62 819-xxxx-xxxx</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-emeraldCourt-50 border border-emeraldCourt-700/15">
+                        <i data-lucide="globe" class="w-5 h-5 text-emeraldCourt-800 shrink-0"></i>
+                        <div>
+                            <p class="font-bold text-emeraldCourt-900">Website Resmi & Email</p>
+                            <p class="text-slate-600 mt-0.5">pa-lombokutara.go.id • info@pa-lombokutara.go.id</p>
+                        </div>
+                    </div>
+                    <button onclick="closeContactModal()" class="w-full py-2.5 rounded-xl bg-emeraldCourt-800 text-white font-bold mt-2 hover:bg-emeraldCourt-700 transition-colors">
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- D. Exit Confirmation Modal (No browser confirm()) -->
+        <div id="exit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emeraldCourt-950/70 backdrop-blur-xs p-4">
+            <div class="bg-white w-full max-w-[360px] rounded-3xl p-6 text-center shadow-2xl border border-goldCourt-400/50 view-fade-in">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="log-out" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-emeraldCourt-950">Keluar dari Aplikasi?</h3>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    Terima kasih telah menggunakan Layanan Digital <strong>E-PAKLU</strong> Pengadilan Agama Kabupaten Lombok Utara.
+                </p>
+                <div class="grid grid-cols-2 gap-2.5 mt-5">
+                    <button onclick="closeExitModal()" class="py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-50">
+                        Batal
+                    </button>
+                    <button onclick="confirmExitApp()" class="py-2.5 rounded-xl bg-emeraldCourt-800 text-white font-bold text-xs hover:bg-emeraldCourt-700">
+                        Ya, Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast-box" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 hidden bg-emeraldCourt-950/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-goldCourt-400/50 items-center gap-2 whitespace-nowrap">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-goldCourt-400"></i>
+            <span id="toast-message">Notifikasi</span>
+        </div>
+
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC & WEB AUDIO JINGLE ENGINE
+    ========================================================= -->
+    <script>
+        // 1. DATA LAYANAN BERANDA (12 ITEM SESUAI REFERENSI)
+        const homeServices = [
+            {
+                id: 'profile-pengadilan',
+                title: 'Profile Pengadilan',
+                icon: 'landmark',
+                isSubViewTrigger: true,
+                category: 'Profil Instansi',
+                desc: 'Mengenal lebih dekat visi, misi, sejarah, struktur organisasi, serta sarana prasarana Pengadilan Agama Kabupaten Lombok Utara.'
+            },
+            {
+                id: 'prosedur-berperkara',
+                title: 'Prosedur Berperkara',
+                icon: 'file-signature',
+                category: 'Panduan Hukum',
+                desc: 'Alur lengkap pendaftaran perkara gugatan maupun permohonan secara langsung di meja PTSP maupun secara elektronik.',
+                highlights: [
+                    'Persyaratan administratif pengajuan perkara',
+                    'Alur pendaftaran tingkat pertama, banding, kasasi & PK',
+                    'Layanan pembebasan biaya perkara (Prodeo) bagi masyarakat tidak mampu'
+                ],
+                actionLabel: 'Lihat Panduan Lengkap'
+            },
+            {
+                id: 'informasi-perkara',
+                title: 'Informasi Perkara',
+                icon: 'gavel',
+                category: 'SIPP Online',
+                desc: 'Penelusuran status dan riwayat perkara secara transparan dan real-time terintegrasi dengan Sistem Informasi Penelusuran Perkara (SIPP).',
+                highlights: [
+                    'Cek tahapan persidangan terkini berdasarkan Nomor Perkara',
+                    'Transparansi putusan dan amar putusan pengadilan',
+                    'Terhubung langsung dengan database SIPP Mahkamah Agung'
+                ],
+                actionLabel: 'Buka SIPP PA KLU'
+            },
+            {
+                id: 'jadwal-sidang',
+                title: 'Jadwal Sidang',
+                icon: 'calendar-days',
+                category: 'Agenda Persidangan',
+                desc: 'Informasi jadwal persidangan harian di Pengadilan Agama Kabupaten Lombok Utara lengkap dengan nomor ruang sidang dan majelis hakim.',
+                highlights: [
+                    'Update jadwal sidang harian secara otomatis',
+                    'Informasi Ruang Sidang Utama & Ruang Sidang II',
+                    'Memudahkan para pihak mempersiapkan kehadiran tepat waktu'
+                ],
+                actionLabel: 'Cek Jadwal Hari Ini'
+            },
+            {
+                id: 'biaya-perkara',
+                title: 'Biaya Perkara',
+                icon: 'banknote',
+                category: 'Transparansi Panjar',
+                desc: 'Rincian panjar biaya perkara sesuai radius wilayah Kabupaten Lombok Utara serta kalkulator taksiran biaya perkara secara transparan.',
+                highlights: [
+                    'Daftar SK Radius biaya panggilan wilayah Lombok Utara',
+                    'Simulasi hitung taksiran panjar biaya gugatan/permohonan',
+                    'Informasi pengembalian sisa panjar perkara (PSP)'
+                ],
+                actionLabel: 'Hitung Taksiran Panjar'
+            },
+            {
+                id: 'validasi-akta-cerai',
+                title: 'Validasi Akta Cerai',
+                icon: 'file-badge-2',
+                category: 'Keabsahan Dokumen',
+                desc: 'Layanan pengecekan keaslian dan status penerbitan Akta Cerai secara digital untuk mencegah pemalsuan dokumen negara.',
+                highlights: [
+                    'Verifikasi Nomor Seri & Nomor Akta Cerai secara instan',
+                    'Cek status kesiapan pengambilan produk pengadilan',
+                    'Terintegrasi dengan layanan EAC (Elektronik Akta Cerai)'
+                ],
+                actionLabel: 'Cek Validasi Akta'
+            },
+            {
+                id: 'meja-informasi',
+                title: 'Meja Informasi',
+                icon: 'headset',
+                category: 'Layanan PTSP',
+                desc: 'Layanan konsultasi dan informasi publik langsung dengan petugas Pelayanan Terpadu Satu Pintu (PTSP) PA Kabupaten Lombok Utara.',
+                highlights: [
+                    'Respon cepat pada hari & jam kerja (Senin - Jumat)',
+                    'Konsultasi syarat pendaftaran & pengambilan produk',
+                    'Bebas pungutan liar (Zero Gratifikasi)'
+                ],
+                actionLabel: 'Hubungi Petugas PTSP'
+            },
+            {
+                id: 'gugatan-mandiri',
+                title: 'Gugatan Mandiri',
+                icon: 'keyboard',
+                category: 'Pembuatan Surat',
+                desc: 'Aplikasi bantu pembuatan surat gugatan atau permohonan secara mandiri dengan panduan formulir yang mudah dipahami masyarakat.',
+                highlights: [
+                    'Template resmi sesuai standar hukum acara peradilan agama',
+                    'Meminimalisir kesalahan penulisan identitas & posita/petitum',
+                    'Dapat dicetak langsung atau diunduh dalam format dokumen'
+                ],
+                actionLabel: 'Buat Gugatan Mandiri'
+            },
+            {
+                id: 'ecourt-ma',
+                title: 'E-Court MA',
+                icon: 'smartphone',
+                category: 'Peradilan Elektronik',
+                desc: 'Layanan pendaftaran perkara online (e-Filing), taksiran panjar online (e-SKUM), pemanggilan elektronik (e-Summons), dan persidangan elektronik (e-Litigation).',
+                highlights: [
+                    'Berperkara lebih cepat, hemat biaya, dan tanpa antre',
+                    'Tersedia untuk Advokat maupun Pengguna Perorangan',
+                    'Portal resmi ecourt.mahkamahagung.go.id'
+                ],
+                actionLabel: 'Masuk Portal E-Court'
+            },
+            {
+                id: 'siwas-ma',
+                title: 'SIWAS MA',
+                icon: 'message-square-warning',
+                category: 'Pengawasan & Pengaduan',
+                desc: 'Sistem Informasi Pengawasan Mahkamah Agung RI untuk melaporkan dugaan pelanggaran perilaku aparatur peradilan secara rahasia dan aman.',
+                highlights: [
+                    'Kerahasiaan identitas pelapor dijamin sepenuhnya',
+                    'Penanganan laporan transparan oleh Badan Pengawasan MA RI',
+                    'Mendukung perwujudan Zona Integritas WBK/WBBM'
+                ],
+                actionLabel: 'Buka Portal SIWAS'
+            },
+            {
+                id: 'video-edukasi',
+                title: 'Video Edukasi',
+                icon: 'clapperboard',
+                category: 'Literasi Hukum',
+                desc: 'Kumpulan video sosialisasi prosedur berperkara, layanan ramah disabilitas, serta edukasi hukum keluarga bagi masyarakat Lombok Utara.',
+                highlights: [
+                    'Tutorial pendaftaran e-Court bagi masyarakat awam',
+                    'Informasi hak-hak perempuan dan anak pasca perceraian',
+                    'Dilengkapi bahasa yang komunikatif dan mudah dipahami'
+                ],
+                actionLabel: 'Tonton Video Edukasi'
+            },
+            {
+                id: 'vc-jurusita',
+                title: 'VC Jurusita',
+                icon: 'user-check',
+                category: 'Inovasi Layanan',
+                desc: 'Layanan Video Call / Verifikasi Virtual Jurusita untuk memudahkan koordinasi penyampaian relaas panggilan dan pemberitahuan putusan.',
+                highlights: [
+                    'Komunikasi langsung dengan Jurusita/Jurusita Pengganti resmi',
+                    'Mempercepat konfirmasi alamat dan kehadiran pihak berperkara',
+                    'Mendukung jangkauan wilayah kepulauan & perbukitan Lombok Utara'
+                ],
+                actionLabel: 'Hubungi Layanan Jurusita'
+            }
+        ];
+
+        // 2. DATA SUB-HALAMAN PROFILE PENGADILAN (9 ITEM SESUAI REFERENSI)
+        const profileServices = [
+            {
+                id: 'pengantar-ketua',
+                title: 'Pengantar Ketua',
+                icon: 'user-tie',
+                fallbackIcon: 'user-check',
+                category: 'Sambutan Pimpinan',
+                desc: 'Sambutan resmi Ketua Pengadilan Agama Kabupaten Lombok Utara mengenai komitmen pelayanan prima, transparansi peradilan, dan inovasi digital E-PAKLU.',
+                highlights: [
+                    'Komitmen mewujudkan peradilan yang agung dan modern',
+                    'Peningkatan kualitas pelayanan publik berbasis teknologi informasi',
+                    'Sinergi membangun Zona Integritas di Kabupaten Lombok Utara'
+                ],
+                actionLabel: 'Baca Sambutan Lengkap'
+            },
+            {
+                id: 'berita-pengadilan',
+                title: 'Berita Pengadilan',
+                icon: 'newspaper',
+                category: 'Informasi Terkini',
+                desc: 'Liputan kegiatan terkini, sidang keliling (sidang di luar gedung), apel pagi, pembinaan, serta agenda resmi PA Kabupaten Lombok Utara.',
+                highlights: [
+                    'Program Sidang Keliling menjangkau kecamatan di Lombok Utara',
+                    'Kegiatan sosialisasi layanan hukum terpadu',
+                    'Arsip berita dan dokumentasi kegiatan instansi'
+                ],
+                actionLabel: 'Lihat Berita Terbaru'
+            },
+            {
+                id: 'visi-misi',
+                title: 'Visi dan Misi',
+                icon: 'target',
+                category: 'Arah Kebijakan',
+                desc: 'Visi: "Terwujudnya Pengadilan Agama Kabupaten Lombok Utara yang Agung". Dilaksanakan melalui misi kemandirian peradilan dan pelayanan hukum berkeadilan.',
+                highlights: [
+                    'Menjaga kemandirian badan peradilan',
+                    'Memberikan pelayanan hukum yang berkeadilan kepada pencari keadilan',
+                    'Meningkatkan kualitas kepemimpinan dan kredibilitas lembaga'
+                ],
+                actionLabel: 'Detail Visi & Misi'
+            },
+            {
+                id: 'sejarah-pa',
+                title: 'Sejarah PA Lombok Utara',
+                icon: 'building-2',
+                category: 'Rekam Jejak',
+                desc: 'Sejarah pembentukan dan perkembangan Pengadilan Agama Kabupaten Lombok Utara sebagai bagian dari perluasan akses keadilan bagi masyarakat Kabupaten Lombok Utara.',
+                highlights: [
+                    'Diresmikan untuk mendekatkan pelayanan hukum di wilayah Lombok Utara',
+                    'Perkembangan gedung kantor dan fasilitas pelayanan publik',
+                    'Transformasi digital menuju peradilan modern'
+                ],
+                actionLabel: 'Baca Sejarah Lengkap'
+            },
+            {
+                id: 'alamat-pengadilan',
+                title: 'Alamat Pengadilan',
+                icon: 'map-pin',
+                category: 'Lokasi & Peta',
+                desc: 'Kantor Pengadilan Agama Kabupaten Lombok Utara berlokasi strategis di pusat pemerintahan Kabupaten Lombok Utara, Tanjung.',
+                highlights: [
+                    'Jl. Raya Tanjung, Sokong, Kec. Tanjung, Kab. Lombok Utara, NTB',
+                    'Akses mudah dilalui kendaraan umum maupun pribadi',
+                    'Tersedia area parkir luas & jalur khusus penyandang disabilitas'
+                ],
+                actionLabel: 'Buka Petunjuk Arah'
+            },
+            {
+                id: 'video-profile',
+                title: 'Video Profile',
+                icon: 'video',
+                category: 'Multimedia',
+                desc: 'Tayangan profil visual Pengadilan Agama Kabupaten Lombok Utara yang menampilkan alur layanan PTSP, ruang sidang, dan inovasi unggulan.',
+                highlights: [
+                    'Pengenalan fasilitas ruang tunggu sidang & ruang mediasi',
+                    'Profil SDM aparatur peradilan yang berintegritas',
+                    'Inovasi pelayanan publik unggulan PA KLU'
+                ],
+                actionLabel: 'Putar Video Profile'
+            },
+            {
+                id: 'personil-pa',
+                title: 'Personil PA Lombok Utara',
+                icon: 'users',
+                category: 'Struktur & SDM',
+                desc: 'Profil Pimpinan, Hakim, Panitera, Sekretaris, Pejabat Struktural/Fungsional, serta seluruh aparatur Pengadilan Agama Kabupaten Lombok Utara.',
+                highlights: [
+                    'Pimpinan & Majelis Hakim yang profesional dan berintegritas',
+                    'Jajaran Kepaniteraan & Kesekretariatan yang responsif',
+                    'Petugas PTSP yang ramah dan terlatih'
+                ],
+                actionLabel: 'Lihat Struktur Organisasi'
+            },
+            {
+                id: 'sarana-prasarana',
+                title: 'Sarana dan Prasarana',
+                icon: 'armchair',
+                category: 'Fasilitas Publik',
+                desc: 'Fasilitas pelayanan publik berstandar tinggi demi kenyamanan pencari keadilan, termasuk fasilitas ramah kelompok rentan dan disabilitas.',
+                highlights: [
+                    'Ruang Sidang Utama, Ruang Mediasi & Ruang Kaukus',
+                    'Ruang Laktasi, Area Bermain Anak & Kursi Roda Disabilitas',
+                    'Ruang Tunggu Nyaman, Pojok E-Court & Musholla'
+                ],
+                actionLabel: 'Lihat Galeri Fasilitas'
+            },
+            {
+                id: 'jam-layanan',
+                title: 'Jam Layanan',
+                icon: 'clock',
+                category: 'Waktu Operasional',
+                desc: 'Jadwal operasional pelayanan terpadu satu pintu (PTSP) dan persidangan di Pengadilan Agama Kabupaten Lombok Utara.',
+                highlights: [
+                    'Senin – Kamis: 08.00 – 16.30 WITA (Istirahat 12.00 – 13.00)',
+                    'Jumat: 08.00 – 17.00 WITA (Istirahat 11.30 – 13.00)',
+                    'Sabtu, Minggu & Hari Libur Nasional: Tutup'
+                ],
+                actionLabel: 'Simpan Jadwal Layanan'
+            }
+        ];
+
+        // State Variables
+        let currentView = 'home';
+        let activeModalItem = null;
+        let isPlayingJingle = false;
+        let currentHeroSlide = 0;
+        const totalHeroSlides = 3;
+        let heroAutoSlideTimer = null;
+
+        // 2B. HERO IMAGE SLIDER / CAROUSEL LOGIC
+        function updateHeroSliderUI() {
+            const track = document.getElementById('hero-slides-track');
+            const dots = document.querySelectorAll('.hero-dot');
+            if (!track) return;
+
+            track.style.transform = `translateX(-${currentHeroSlide * 100}%)`;
+
+            dots.forEach((dot, idx) => {
+                if (idx === currentHeroSlide) {
+                    dot.classList.remove('w-1.5', 'bg-white/50');
+                    dot.classList.add('w-5', 'bg-goldCourt-400');
+                } else {
+                    dot.classList.remove('w-5', 'bg-goldCourt-400');
+                    dot.classList.add('w-1.5', 'bg-white/50');
+                }
+            });
+        }
+
+        function nextHeroSlide() {
+            currentHeroSlide = (currentHeroSlide + 1) % totalHeroSlides;
+            updateHeroSliderUI();
+            resetHeroAutoPlay();
+        }
+
+        function prevHeroSlide() {
+            currentHeroSlide = (currentHeroSlide - 1 + totalHeroSlides) % totalHeroSlides;
+            updateHeroSliderUI();
+            resetHeroAutoPlay();
+        }
+
+        function goToHeroSlide(index) {
+            currentHeroSlide = index;
+            updateHeroSliderUI();
+            resetHeroAutoPlay();
+        }
+
+        function startHeroAutoPlay() {
+            stopHeroAutoPlay();
+            heroAutoSlideTimer = setInterval(() => {
+                currentHeroSlide = (currentHeroSlide + 1) % totalHeroSlides;
+                updateHeroSliderUI();
+            }, 4500);
+        }
+
+        function stopHeroAutoPlay() {
+            if (heroAutoSlideTimer) {
+                clearInterval(heroAutoSlideTimer);
+                heroAutoSlideTimer = null;
+            }
+        }
+
+        function resetHeroAutoPlay() {
+            startHeroAutoPlay();
+        }
+
+        function initHeroSwipeGestures() {
+            const carousel = document.getElementById('hero-carousel');
+            if (!carousel) return;
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            carousel.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                stopHeroAutoPlay();
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0) {
+                        nextHeroSlide();
+                    } else {
+                        prevHeroSlide();
+                    }
+                } else {
+                    startHeroAutoPlay();
+                }
+            }, { passive: true });
+        }
+
+        // 3. RENDER CARDS FUNCTION
+        function createCardHTML(item) {
+            const iconName = item.fallbackIcon || item.icon;
+            return `
+                <button 
+                    onclick="handleCardClick('${item.id}')" 
+                    data-title="${item.title.toLowerCase()}"
+                    class="service-card bg-white rounded-2xl p-3 pt-4 pb-3.5 shadow-card-premium hover:shadow-card-hover border border-emeraldCourt-800/10 flex flex-col items-center justify-between text-center group relative overflow-hidden"
+                >
+                    <!-- Subtle Top Gold Corner Highlight on Hover -->
+                    <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-goldCourt-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    
+                    <!-- Emerald & Gold Circular Icon Container -->
+                    <div class="icon-orb w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-white mb-2.5 border border-goldCourt-400/50">
+                        <i data-lucide="${iconName}" class="w-6 h-6 sm:w-7 sm:h-7 stroke-[2] text-white group-hover:text-goldCourt-300 transition-colors"></i>
+                    </div>
+                    
+                    <!-- Label -->
+                    <span class="text-[11px] sm:text-xs font-bold text-emeraldCourt-950 leading-tight line-clamp-2 group-hover:text-emeraldCourt-700 transition-colors">
+                        ${item.title}
+                    </span>
+                </button>
+            `;
+        }
+
+        function renderGrids() {
+            const homeGrid = document.getElementById('home-services-grid');
+            const profileGrid = document.getElementById('profile-services-grid');
+
+            homeGrid.innerHTML = homeServices.map(createCardHTML).join('');
+            profileGrid.innerHTML = profileServices.map(createCardHTML).join('');
+
+            lucide.createIcons();
+        }
+
+        // 4. SPA VIEW SWITCHING (BERANDA <-> PROFILE PENGADILAN)
+        function switchView(viewName) {
+            currentView = viewName;
+            const homeSection = document.getElementById('view-home');
+            const profileSection = document.getElementById('view-profile');
+            const emptyState = document.getElementById('search-empty-state');
+
+            emptyState.classList.add('hidden');
+
+            // Update Drawer Active State
+            const navHome = document.getElementById('nav-item-home');
+            const navProfile = document.getElementById('nav-item-profile');
+
+            if (viewName === 'profile') {
+                homeSection.classList.add('hidden');
+                profileSection.classList.remove('hidden');
+                
+                // Re-trigger animation
+                profileSection.classList.remove('view-fade-in');
+                void profileSection.offsetWidth;
+                profileSection.classList.add('view-fade-in');
+
+                navProfile.className = 'drawer-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold bg-white/15 text-white border border-goldCourt-400/40 shadow-sm transition-all';
+                navHome.className = 'drawer-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition-all';
+            } else {
+                profileSection.classList.add('hidden');
+                homeSection.classList.remove('hidden');
+
+                homeSection.classList.remove('view-fade-in');
+                void homeSection.offsetWidth;
+                homeSection.classList.add('view-fade-in');
+
+                navHome.className = 'drawer-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold bg-white/15 text-white border border-goldCourt-400/40 shadow-sm transition-all';
+                navProfile.className = 'drawer-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-emerald-100/85 hover:bg-white/10 hover:text-white transition-all';
+            }
+
+            // Reset search filter when switching views cleanly
+            const searchInput = document.getElementById('search-input');
+            if (searchInput.value.trim() !== '') {
+                searchInput.value = '';
+                document.getElementById('btn-clear-search').classList.add('hidden');
+                filterCards('');
+            }
+        }
+
+        // 5. CARD CLICK HANDLER
+        function handleCardClick(id) {
+            const allItems = [...homeServices, ...profileServices];
+            const item = allItems.find(x => x.id === id);
+            if (!item) return;
+
+            if (item.isSubViewTrigger) {
+                switchView('profile');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            if (item.id === 'meja-informasi') {
+                openChatModal();
+                return;
+            }
+
+            openDetailModal(item);
+        }
+
+        // 6. DETAIL MODAL CONTROLS
+        function openDetailModal(item) {
+            activeModalItem = item;
+            const modal = document.getElementById('detail-modal');
+            const iconName = item.fallbackIcon || item.icon;
+
+            document.getElementById('modal-icon-container').innerHTML = `<i data-lucide="${iconName}" class="w-6 h-6"></i>`;
+            document.getElementById('modal-category-badge').textContent = item.category || 'Layanan Digital';
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-description').textContent = item.desc;
+            document.getElementById('modal-action-text').textContent = item.actionLabel || 'Akses Layanan';
+
+            const highlightsEl = document.getElementById('modal-highlights');
+            if (item.highlights && item.highlights.length > 0) {
+                highlightsEl.innerHTML = item.highlights.map(pt => `
+                    <div class="flex items-start gap-2 text-xs text-emeraldCourt-900">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldCourt-700 shrink-0 mt-0.5"></i>
+                        <span>${pt}</span>
+                    </div>
+                `).join('');
+                highlightsEl.classList.remove('hidden');
+            } else {
+                highlightsEl.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function triggerServiceAction() {
+            if (!activeModalItem) return;
+            const title = activeModalItem.title;
+            closeDetailModal();
+            showToast(`Membuka modul: ${title}...`);
+        }
+
+        // 7. REAL-TIME SEARCH FILTERING
+        const btnToggleSearch = document.getElementById('btn-toggle-search');
+        const searchBarContainer = document.getElementById('search-bar-container');
+        const searchInput = document.getElementById('search-input');
+        const btnClearSearch = document.getElementById('btn-clear-search');
+
+        btnToggleSearch.addEventListener('click', () => {
+            const isHidden = searchBarContainer.classList.contains('hidden');
+            if (isHidden) {
+                searchBarContainer.classList.remove('hidden');
+                searchInput.focus();
+            } else {
+                searchBarContainer.classList.add('hidden');
+                resetSearch();
+            }
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value;
+            btnClearSearch.classList.toggle('hidden', q.length === 0);
+            filterCards(q);
+        });
+
+        btnClearSearch.addEventListener('click', () => {
+            resetSearch();
+            searchInput.focus();
+        });
+
+        function resetSearch() {
+            searchInput.value = '';
+            btnClearSearch.classList.add('hidden');
+            filterCards('');
+        }
+
+        function filterCards(query) {
+            const cleanQuery = query.toLowerCase().trim();
+            const activeGridId = currentView === 'home' ? 'home-services-grid' : 'profile-services-grid';
+            const cards = document.querySelectorAll(`#${activeGridId} .service-card`);
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                if (title.includes(cleanQuery)) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            const emptyState = document.getElementById('search-empty-state');
+            if (visibleCount === 0 && cleanQuery !== '') {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // 8. DRAWER SIDEBAR CONTROLS
+        const drawer = document.getElementById('nav-drawer');
+        const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+        function openDrawer() {
+            drawerBackdrop.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawerBackdrop.classList.remove('opacity-0');
+                drawer.classList.remove('-translate-x-full');
+            });
+        }
+
+        function closeDrawer() {
+            drawerBackdrop.classList.add('opacity-0');
+            drawer.classList.add('-translate-x-full');
+            setTimeout(() => {
+                drawerBackdrop.classList.add('hidden');
+            }, 300);
+        }
+
+        document.getElementById('btn-open-drawer').addEventListener('click', openDrawer);
+        document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+        drawerBackdrop.addEventListener('click', closeDrawer);
+
+        function navigateFromDrawer(target) {
+            closeDrawer();
+            switchView(target);
+        }
+
+        // 9. CONTACT & EXIT MODALS
+        function openContactModal() {
+            closeDrawer();
+            const m = document.getElementById('contact-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const m = document.getElementById('contact-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function openExitModal() {
+            closeDrawer();
+            const m = document.getElementById('exit-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeExitModal() {
+            const m = document.getElementById('exit-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function confirmExitApp() {
+            closeExitModal();
+            showToast('Sesi ditutup. Sampai jumpa kembali!');
+            switchView('home');
+        }
+
+        // 10. LIVE CHAT PTSP SIMULATOR
+        function openChatModal() {
+            const m = document.getElementById('chat-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeChatModal() {
+            const m = document.getElementById('chat-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function sendQuickChat(text) {
+            appendUserMessage(text);
+            respondBotMessage(text);
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            appendUserMessage(text);
+            respondBotMessage(text);
+        }
+
+        function appendUserMessage(text) {
+            const box = document.getElementById('chat-messages');
+            const el = document.createElement('div');
+            el.className = 'flex justify-end';
+            el.innerHTML = `
+                <div class="bg-emeraldCourt-800 text-white rounded-2xl rounded-tr-none p-3 text-xs shadow-xs max-w-[80%]">
+                    <p>${escapeHtml(text)}</p>
+                    <span class="block text-[9px] text-goldCourt-300/80 text-right mt-1">Terkirim</span>
+                </div>
+            `;
+            box.appendChild(el);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function respondBotMessage(userQuery) {
+            const box = document.getElementById('chat-messages');
+            const lower = userQuery.toLowerCase();
+            let reply = 'Terima kasih telah menghubungi PTSP PA Kabupaten Lombok Utara. Petugas kami siap membantu Anda. Untuk info lebih detail, silakan pilih menu layanan di Beranda atau datang langsung ke Meja PTSP kami pada jam kerja.';
+
+            if (lower.includes('cerai') || lower.includes('syarat')) {
+                reply = 'Untuk pendaftaran gugatan/permohonan cerai, silakan siapkan: (1) Asli Buku Nikah/Duplikat, (2) Fotokopi KTP Pemohon/Penggugat, (3) Surat Gugatan/Permohonan (dapat dibuat melalui menu Gugatan Mandiri), serta (4) Surat Izin Atasan bagi PNS/TNI/Polri.';
+            } else if (lower.includes('sidang') || lower.includes('jadwal')) {
+                reply = 'Sidang dilaksanakan setiap hari Senin s.d. Kamis mulai pukul 09.00 WITA. Anda dapat mengecek nomor antrian & ruang sidang pada menu "Jadwal Sidang" di halaman utama.';
+            } else if (lower.includes('jam') || lower.includes('buka')) {
+                reply = 'Jam layanan PTSP PA Kabupaten Lombok Utara: Senin - Kamis (08.00 - 16.30 WITA) dan Jumat (08.00 - 17.00 WITA).';
+            }
+
+            setTimeout(() => {
+                const el = document.createElement('div');
+                el.className = 'flex items-start gap-2.5 view-fade-in';
+                el.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-emeraldCourt-800 text-goldCourt-300 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        PA
+                    </div>
+                    <div class="bg-white border border-emeraldCourt-800/10 rounded-2xl rounded-tl-none p-3 text-xs text-slate-700 shadow-xs max-w-[82%]">
+                        <p>${reply}</p>
+                        <span class="block text-[9px] text-slate-400 mt-1.5">Petugas PTSP • Baru saja</span>
+                    </div>
+                `;
+                box.appendChild(el);
+                box.scrollTop = box.scrollHeight;
+            }, 550);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // 11. HTML5 AUDIO PLAYER ("pa-klu.mp3" DI FOLDER UTAMA)
+        function initJinglePlayer() {
+            const audioEl = document.getElementById('jinggleAudio');
+            if (!audioEl) return;
+
+            audioEl.addEventListener('ended', () => {
+                isPlayingJingle = false;
+                updateJingleUI(false);
+            });
+
+            audioEl.addEventListener('pause', () => {
+                if (!audioEl.ended) {
+                    isPlayingJingle = false;
+                    updateJingleUI(false);
+                }
+            });
+
+            audioEl.addEventListener('play', () => {
+                isPlayingJingle = true;
+                updateJingleUI(true);
+            });
+        }
+
+        function toggleJingleAudio() {
+            const audioEl = document.getElementById('jinggleAudio');
+            if (!audioEl) return;
+
+            if (isPlayingJingle) {
+                audioEl.pause();
+            } else {
+                const playPromise = audioEl.play();
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            showToast('Memutar pa-klu.mp3...');
+                        })
+                        .catch(() => {
+                            isPlayingJingle = false;
+                            updateJingleUI(false);
+                            showToast('File pa-klu.mp3 belum ditemukan di folder utama.');
+                        });
+                }
+            }
+        }
+
+        function updateJingleUI(playing) {
+            const label = document.getElementById('jingle-label');
+            const statusText = document.getElementById('jingle-status-text');
+            const visualizer = document.getElementById('jingle-visualizer');
+            const iconWrap = document.getElementById('jingle-icon-wrap');
+
+            if (playing) {
+                label.textContent = 'PAUSE JINGGLE';
+                statusText.textContent = 'Sedang memutar pa-klu.mp3...';
+                visualizer.classList.add('eq-playing', 'opacity-100');
+                iconWrap.innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5 fill-current"></i>`;
+            } else {
+                label.textContent = 'JINGGLE PA KLU';
+                statusText.textContent = 'Ketuk untuk memutar pa-klu.mp3';
+                visualizer.classList.remove('eq-playing', 'opacity-100');
+                iconWrap.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>`;
+            }
+            lucide.createIcons();
+        }
+
+        // 12. TOAST HELPER
+        let toastTimeout = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 2800);
+        }
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGrids();
+            initHeroSwipeGestures();
+            startHeroAutoPlay();
+            initJinglePlayer();
+        });
+    </script>
+</body>
+</html>
